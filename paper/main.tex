@@ -1,0 +1,126 @@
+\documentclass{article}
+
+% NeurIPS 2026 style, "preprint" mode: shows author names, adds a "Preprint" footer.
+% (Default mode anonymizes authors; "final" claims acceptance. Neither fits a class report.)
+\usepackage[preprint]{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{subcaption}
+
+\newcommand{\pibase}{\pi_{\mathrm{base}}}
+\newcommand{\pirl}{\pi_{\mathrm{RL}}}
+
+\title{Lost but Recognizable? Testing Whether RL-Trained Models\\Can Identify the Solutions They No Longer Produce}
+
+\author{%
+  Sarthak Mohindru \\
+  Department of Statistics and Data Science\\
+  University of California, Los Angeles \\
+  \texttt{EMAIL} \\
+  \And
+  Mark LASTNAME \\
+  Department of Statistics and Data Science\\
+  University of California, Los Angeles \\
+  \texttt{EMAIL} \\
+}
+
+\begin{document}
+
+\maketitle
+
+% ---------------------------------------------------------------------------
+% PAGE BUDGET (5 pages, references excluded):
+%   Abstract ~150 words | 1 Intro 0.6 | 2 Background 0.5 | 3 Method 0.9
+%   4 Results 2.2 | 5 Discussion 0.6
+% ---------------------------------------------------------------------------
+
+\begin{abstract}
+% ~150 words: pass@k assumes an oracle; we test likelihood judges incl. RL itself;
+% no recognition on the 31 lost problems; mechanism = minority answers;
+% KL-theory log-ratio fails as a verifier; nothing beats RL majority vote; grader bug.
+TODO.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+% - Yue et al.: base overtakes RL at large k -- but pass@k assumes an oracle.
+% - Question: without an oracle, can the base model's extra coverage be found,
+%   by RL as a judge or by any likelihood judge?
+% - Contributions (4--5 bullets).
+TODO.
+
+\section{Background and related work}
+\label{sec:background}
+% - RLVR, pass@k, the sharpening-vs-expansion debate \citep{yue2025does}.
+% - KL-regularized optimum and the log-ratio identity; DPO implicit reward \citep{rafailov2023direct}.
+% - Implicit process rewards \citep{yuan2024free}; self-consistency \citep{wang2023selfconsistency}.
+% - Criticisms of pass@k (lucky guesses) \citep{wen2025reinforcement}; high-entropy tokens \citep{wang2025beyond}.
+TODO.
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Models, benchmarks and sampling}
+% Qwen2.5-7B \citep{qwen2025qwen25}, SimpleRL-Zoo-7B \citep{zeng2025simplerl} (GRPO \citep{shao2024deepseekmath}),
+% Qwen2.5-0.5B control. MATH500 \citep{hendrycks2021measuring,lightman2024lets} + Minerva \citep{lewkowycz2022solving}.
+% Paper's settings, n=128, vLLM \citep{kwon2023efficient} on A100; scoring on L4.
+TODO.
+
+\subsection{Teacher-forced judges}
+% Score = mean per-token log-prob. Four judges. Derivation:
+\begin{equation}
+  \log \pirl(y \mid x) - \log \pibase(y \mid x) = \frac{r(x,y)}{\beta} - \log Z(x).
+  \label{eq:logratio}
+\end{equation}
+TODO.
+
+\subsection{Evaluation}
+% Problem groups (shared / lost); within-problem AUROC; conditional logit with problem FE;
+% pre-registered P1--P3 with Holm; problem bootstrap; selection protocol.
+TODO.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Replication and a grader fix}
+TODO.
+
+\subsection{Lost solutions are not recognizable}
+% Figure 1: AUROC, normal vs lost problems.
+TODO.
+
+\subsection{Why: correct answers on lost problems are minority answers}
+TODO.
+
+\subsection{The theory's judge is the wrong combination}
+% Table 1: P1--P3.
+TODO.
+
+\subsection{Selection in practice}
+% Figure 2: selection accuracy vs k.
+TODO.
+
+\subsection{Robustness}
+TODO.
+
+\section{Discussion and limitations}
+\label{sec:discussion}
+TODO.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+% \appendix
+% \section{Implementation details}  % only if appendices are allowed / don't count
+
+\end{document}
