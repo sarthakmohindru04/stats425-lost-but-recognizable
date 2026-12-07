@@ -49,9 +49,24 @@ The full commit hashes are in [`config/model_pins.json`](config/model_pins.json)
 
    The secondary analyses cover AUROC tables, top-1 rescue, selection accuracy vs. k against RL majority vote, and robustness checks.
 
+   The scripts that ran it are in [`analysis/scripts/`](analysis/scripts/), and the full write-up is [`analysis/RESULTS.md`](analysis/RESULTS.md).
+
+## Results in brief
+
+The full numbers, tables and robustness checks are in [`analysis/RESULTS.md`](analysis/RESULTS.md).
+
+- **The pipeline reproduces Yue et al.** The base model overtakes the RL model at large k, from k = 16 (k = 32 on Minerva with corrected labels).
+- **Grading fix.** The paper's grader marks Minerva answers like `3.89\times10^{-10}` wrong when the reference is `3.89e-10`. A narrow fix relabels these, and the judge results use the corrected labels. The original labels are reported as a robustness check and change no conclusion.
+- **P1: the KL log-ratio is the wrong combination.** Base and RL likelihoods both enter with a positive sign and about equal weight per SD. The constraint β_base + β_RL = 0 is rejected under every variant.
+- **P2: inconclusive.** β_base is about 0 once the 0.5B fluency model is added, but its sign flips between benchmarks and with EOS handling (collinearity).
+- **P3, the headline: no detectable recognition.** On the 31 base-only problems, RL likelihood's within-problem AUROC averages 0.558 [0.470, 0.647], Wilcoxon p = 0.30. This null holds in every robustness check.
+- **The failure isn't RL-specific.** Every likelihood judge (base 7B, 0.5B, RL, log-ratio) is near chance on base-only problems, and on hard shared problems too.
+- **Practical upshot.** No selector over base samples beats RL majority vote at any k. On base-only problems every selector is at chance, while the oracle reaches 100%.
+
 ## Repository layout
 
 ```
+analysis/     analysis scripts (scripts/) and the results write-up (RESULTS.md)
 pipeline/     generation, scoring, integrity-check and grading scripts
 notebooks/    Colab notebooks that drove generation and teacher forcing (outputs stripped)
 paper/        LaTeX source (main.tex, refs.bib)
@@ -75,7 +90,7 @@ The column schemas are in [`docs/handoff.md`](docs/handoff.md), section 6.
 
 - **Generation and scoring:** need a GPU. The project used an A100 for generation and an L4 for scoring, on Colab. The scripts are written as notebook cells (`%%writefile`) and resume from Drive after a disconnect.
 - **Grading:** needs a clone of `LeapLabTHU/limit-of-RLVR` at the pinned commit. Put `grade_main.py` inside `math/examples/math_eval` and run it from there.
-- **Analysis:** CPU only.
+- **Analysis:** CPU only. Put the Drive folder `stats425_main/` at the repository root, next to `analysis/`. Then run the scripts in `analysis/scripts/` in the order listed in [`analysis/RESULTS.md`](analysis/RESULTS.md), section 8. The scripts write the tables, figures and cache files that `RESULTS.md` refers to. Those outputs aren't committed here.
 
 ## Notes and caveats
 
